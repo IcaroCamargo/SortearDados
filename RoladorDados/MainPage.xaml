@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RoladorDados.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            
+            <Label
+                Text="Role seu Dado"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"
+                SemanticProperties.Description="Role o dado"/>
+
+            <Label
+                x:Name="Resultado"
+                Text=""
+                FontSize="60"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+            <Picker
+                x:Name="Quantia"
+                Title="Selecione a quantia de lados:"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+
+                <Picker.ItemsSource>
+                    <x:Array Type ="{x:Type x:String}">
+                        <x:String>4</x:String>
+                        <x:String>6</x:String>
+                        <x:String>10</x:String>
+                        <x:String>20</x:String>
+                        <x:String>100</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+
+            </Picker>
+
+
+
+                <Button
+                    x:Name="SortearBtn"
+                    Text="Rolar Dado"  
+                    Clicked="SortearBtn_Clicked" 
+                    HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
