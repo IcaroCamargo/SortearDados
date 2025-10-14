@@ -21,9 +21,21 @@ namespace RoladorDados
 
                  Resultado.Text = numero.ToString();
              }*/
-            Dado dado = new Dado(2);
-            Resultado.Text = dado.LadoSorteado.ToString();
 
+            int n = Convert.ToInt32(Quantia.SelectedItem);
+
+           
+                if (Quantia.SelectedIndex >= 0)
+                {
+                    Dado dado = new Dado(n);
+                    dado.Rolar();
+                    Resultado.Text = dado.LadoSorteado.ToString();
+                }
+
+                else 
+                {  
+               DisplayAlert("Erro", "Selecione os lados","OK"); 
+                }
         }
     }
 
